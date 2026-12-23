@@ -13,7 +13,7 @@ I first built it in 2022 for a university module. In 2026 I rewrote the backend 
 
 ## Stack
 
-Node.js 20+, Express 4, EJS templates, MongoDB (official driver 6) on MongoDB Atlas, express-session with connect-mongo, express-validator, helmet. Deployed on Vercel.
+Node.js 20+, Express 4, EJS templates, MongoDB (official driver 7) on MongoDB Atlas, express-session with connect-mongo, express-validator, helmet. Deployed on Vercel.
 
 ## What changed in the 2026 rewrite
 

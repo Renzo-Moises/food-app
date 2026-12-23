@@ -5,7 +5,7 @@ const path = require('path');
 const express = require('express');
 const session = require('express-session');
 const helmet = require('helmet');
-const MongoStore = require('connect-mongo');
+const { MongoStore } = require('connect-mongo');
 const { getClient, DB_NAME } = require('./lib/db');
 const { showMessage } = require('./lib/http');
 

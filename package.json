@@ -6,7 +6,7 @@
   "main": "index.js",
   "type": "commonjs",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   },
   "scripts": {
     "start": "node index.js",
@@ -18,13 +18,13 @@
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "connect-mongo": "^5.1.0",
+    "connect-mongo": "^6.0.0",
     "ejs": "^3.1.10",
     "express": "^4.22.3",
     "express-session": "^1.19.0",
     "express-validator": "^7.3.2",
     "helmet": "^8.3.1",
-    "mongodb": "^6.22.0"
+    "mongodb": "^7.10.1"
   },
   "devDependencies": {
     "supertest": "^7.3.2"
