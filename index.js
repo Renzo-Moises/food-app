@@ -35,18 +35,25 @@ app.use(helmet({
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
+// Sessions live in MongoDB so they survive restarts and work across serverless instances.
+let sessionStore;
+if (!isTest) {
+  sessionStore = MongoStore.create({
+    clientPromise: getClient(),
+    dbName: DB_NAME,
+    collectionName: 'sessions',
+    ttl: 2 * 60 * 60,
+  });
+  // If MongoDB is unreachable (wrong password, network access), log it instead of crashing the process.
+  sessionStore.collectionP.catch((err) => console.error('Session store could not connect to MongoDB:', err.message));
+}
+
 app.use(session({
   name: 'cb.sid',
   secret: process.env.SESSION_SECRET || 'dev-only-secret',
   resave: false,
   saveUninitialized: false,
-  // Sessions live in MongoDB so they survive restarts and work across serverless instances.
-  store: isTest ? undefined : MongoStore.create({
-    clientPromise: getClient(),
-    dbName: DB_NAME,
-    collectionName: 'sessions',
-    ttl: 2 * 60 * 60,
-  }),
+  store: sessionStore,
   cookie: { httpOnly: true, sameSite: 'lax', secure: isProduction, maxAge: 2 * 60 * 60 * 1000 },
 }));
 
