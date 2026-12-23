@@ -1,0 +1,33 @@
+<%
+  const links = [
+    { href: '/', label: 'Home' },
+    { href: '/list', label: 'Food list' },
+    { href: '/search', label: 'Search' },
+  ];
+  const memberLinks = [
+    { href: '/addfood', label: 'Add food' },
+    { href: '/updatefood', label: 'Update' },
+    { href: '/deletefood', label: 'Delete' },
+    { href: '/myfood', label: 'My food' },
+  ];
+  const navLinks = links.concat(user ? memberLinks : [], [{ href: '/api', label: 'API' }, { href: '/about', label: 'About' }]);
+%>
+<header class="nav">
+  <a class="nav__brand" href="/">Calorie Buddy</a>
+  <nav aria-label="Main">
+    <ul class="nav__links">
+      <% navLinks.forEach(function (l) { %>
+        <li><a href="<%= l.href %>"<% if (path === l.href) { %> aria-current="page"<% } %>><%= l.label %></a></li>
+      <% }) %>
+    </ul>
+  </nav>
+  <div class="nav__account">
+    <% if (user) { %>
+      <span>Signed in as <strong><%= user %></strong></span>
+      <a href="/logout">Log out</a>
+    <% } else { %>
+      <a href="/login">Log in</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </div>
+</header>

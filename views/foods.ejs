@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<h1><%= title %></h1>
+<p><%= intro %></p>
+<% if (!foods.length) { %>
+  <p class="note"><%= emptyText %></p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Name</th><th scope="col">Per</th>
+          <% fields.slice(3).forEach(function (f) { %><th scope="col" class="num"><%= f.label %> (<%= f.unit %>)</th><% }) %>
+          <th scope="col">Added by</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% foods.forEach(function (food) { %>
+          <tr>
+            <th scope="row"><%= food.name %></th>
+            <td><%= food.value %> <%= food.typValue %></td>
+            <% fields.slice(3).forEach(function (f) { %><td class="num"><%= food[f.key] %></td><% }) %>
+            <td><%= food.author %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('partials/foot') %>

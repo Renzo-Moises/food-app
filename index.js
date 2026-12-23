@@ -1,147 +1,83 @@
-var express = require ('express');
-var bodyParser= require ('body-parser');
-var session = require ('express-session');
-var validator = require ('express-validator');
+// Calorie Buddy: Express app entry point.
+// Runs as a normal server locally (`npm start` / `npm run dev`) and is exported
+// for Vercel, which wraps the exported app in a serverless function.
+const path = require('path');
+const express = require('express');
+const session = require('express-session');
+const helmet = require('helmet');
+const MongoStore = require('connect-mongo');
+const { getClient, DB_NAME } = require('./lib/db');
+const { showMessage } = require('./lib/http');
 
-const expressSanitizer = require('express-sanitizer');
-const app = express()
-const port = process.env.PORT || 8000;
-const mongoose = require("mongoose");
-const { MongoClient } = require("mongodb");
+const isProduction = process.env.NODE_ENV === 'production';
+const isTest = process.env.NODE_ENV === 'test';
 
+// Fail fast with a clear message instead of on the first database call.
+if (!isTest && !process.env.MONGODB_URI) {
+  throw new Error('MONGODB_URI is not set. Copy .env.example to .env and fill it in (see README).');
+}
+if (isProduction && !process.env.SESSION_SECRET) {
+  throw new Error('SESSION_SECRET must be set in production.');
+}
 
-app.use(express.static(__dirname + '/public'));
+const app = express();
 
-app.use(expressSanitizer());
+app.set('trust proxy', 1); // behind Vercel's proxy: needed for secure cookies
+app.set('views', path.join(__dirname, 'views'));
+app.set('view engine', 'ejs');
+app.disable('x-powered-by');
 
-app.use(bodyParser.urlencoded({ extended: true }));
+app.use(helmet({
+  // Upgrading to https would break plain-http localhost; Vercel is https-only anyway.
+  contentSecurityPolicy: { directives: { upgradeInsecureRequests: isProduction ? [] : null } },
+}));
+// Locally Express serves /public; on Vercel the CDN serves it and this line is ignored.
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
-//added for session management
 app.use(session({
-    secret: 'somerandomstuffs',
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        expires: 600000
-    }
+  name: 'cb.sid',
+  secret: process.env.SESSION_SECRET || 'dev-only-secret',
+  resave: false,
+  saveUninitialized: false,
+  // Sessions live in MongoDB so they survive restarts and work across serverless instances.
+  store: isTest ? undefined : MongoStore.create({
+    clientPromise: getClient(),
+    dbName: DB_NAME,
+    collectionName: 'sessions',
+    ttl: 2 * 60 * 60,
+  }),
+  cookie: { httpOnly: true, sameSite: 'lax', secure: isProduction, maxAge: 2 * 60 * 60 * 1000 },
 }));
 
-require('./routes/main')(app);
-app.set('views',__dirname + '/views');
-app.set('view engine', 'ejs');
-app.engine('html', require('ejs').renderFile);
-
-app.listen(port, () => console.log(`Example app listening on port ${port}!`))
-
-
-/*
-mongoose.connect(
- "mongodb+srv://Admin-RM:mongopassrmadmin@project1.6dzot.mongodb.net/testlistdb",
- {
-    useNewUrlParser: true,
- // useFindAndModify: false,
-    useUnifiedTopology: true
-  }
-);
-*/
-
-/* Connect to mongodb database */
-//var MongoClient = require('mongodb').MongoClient;
-
-//var url = "mongodb://localhost/mybookshopdb";
-
-//var uri = "mongodb+srv://RenzoMoises:mongopass97@project1.6dzot.mongodb.net/?retryWrites=true&w=majority";
-
-
-//const mongoose = require('mongoose');
-
-
-var url = "mongodb+srv://Admin-RM:mongopassrmadmin@project1.6dzot.mongodb.net/testlistdb";
- 
-
-//const client = new MongoClient(url);
-
- 
-const instance = new MongoClient(url, { useNewUrlParser: true, useUnifiedTopology: true });
-// notice 'client' in the callback
-instance.connect((err, client) => {
-  if (err) console.log('failed to connect')
-  else {
-    console.log('connected to mongodb')
-    const database = client.db('mycaloriesapp');
-    database.collection('users').findOne({ username: 'jgloo011' }).then(function(users){
-//    console.log(users);
-    });
-  };
+// Makes the logged-in username and current path available to every view.
+app.use((req, res, next) => {
+  res.locals.user = req.session.userId || null;
+  res.locals.path = req.path;
+  next();
 });
 
+app.use(require('./routes/pages'));
+app.use(require('./routes/auth'));
+app.use(require('./routes/foods'));
+app.use(require('./routes/api'));
 
+app.use((req, res) => showMessage(res, {
+  status: 404, title: 'Page not found', message: "That page doesn't exist.", links: [{ href: '/', label: 'Home' }],
+}));
 
-
-
-/*
-async function run() {
-  try {
-    await client.connect();
-    const database = client.db('mycaloriesapp');
-    const users = database.collection('users');
-    // Query for a movie that has the title 'Back to the Future'
-    const query = { username: 'jgloo011' };
-    const user = await users.findOne(query);
-    console.log(user);
-  } finally {
-    // Ensures that the client will close when you finish/error
-    await client.close();
-  }
-}
-
-//run().catch(console.dir);
-//run();
-
-//function run(){
-
-
-//const client = new MongoClient(url);
-
-client.connect();
-const database = client.db('mycaloriesapp');
-const users = database.collection('users');
-const query = { username: 'jgloo011' };
-const user = users.findOne(query);
-console.log(user);
-client.close();
-	
-//run();
-//client.close();
-
-
-//async function run(){
-// await client.connect();
-
-
-
-
-
-/*
-const connectionParams={
-	useNewUrlParser: true,
-	useUnifiedTopology: true
-}
-
-mongoose.connect(url,connectionParams)
-    .then( () => {
-        console.log('Connected to database ')
-    })
-    .catch( (err) => {
-        console.error(`Error connecting to the database. \n${err}`);
-    })
-
-
-
-/*
-MongoClient.connect(url, function(err, db) {
-  if (err) throw err;
-  console.log("Database created!");
-  db.close();
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error(err);
+  if (res.headersSent) return next(err);
+  return showMessage(res, {
+    status: 500, title: 'Something went wrong', message: 'Please try again in a moment.', links: [{ href: '/', label: 'Home' }],
+  });
 });
-*/
+
+module.exports = app;
+
+if (require.main === module) {
+  const port = process.env.PORT || 8000;
+  app.listen(port, () => console.log(`Calorie Buddy running on http://localhost:${port}`));
+}

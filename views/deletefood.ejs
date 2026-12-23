@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<h1>Delete food</h1>
+<p>You can delete foods you added. The name isn't case-sensitive.</p>
+<%- include('partials/errors') %>
+<form class="form" method="POST" action="/fooddeleted">
+  <label>Food name <input name="name" required value="<%= values.name || '' %>"></label>
+  <button type="submit" class="danger">Delete</button>
+</form>
+<%- include('partials/foot') %>

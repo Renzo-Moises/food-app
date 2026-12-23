@@ -1,1 +1,10 @@
-# node_modules
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel
+.DS_Store
+*.swp
+*.swo
+*.swn
+npm-debug.log*

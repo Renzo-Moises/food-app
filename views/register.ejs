@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<h1>Register</h1>
+<%- include('partials/errors') %>
+<form class="form" method="POST" action="/registered">
+  <label>First name <input name="firstname" autocomplete="given-name" required maxlength="50" value="<%= values.firstname || '' %>"></label>
+  <label>Last name <input name="lastname" autocomplete="family-name" required maxlength="50" value="<%= values.lastname || '' %>"></label>
+  <label>Email <input type="email" name="email" autocomplete="email" required value="<%= values.email || '' %>"></label>
+  <label>Username <small>5–30 characters</small> <input name="username" autocomplete="username" required minlength="5" maxlength="30" value="<%= values.username || '' %>"></label>
+  <label>Password <small>at least 8 characters</small> <input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+  <button type="submit">Create account</button>
+</form>
+<p>Already registered? <a href="/login">Log in</a>.</p>
+<%- include('partials/foot') %>

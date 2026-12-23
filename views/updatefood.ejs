@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<h1>Update food</h1>
+<p>You can update foods you added. The name isn't case-sensitive.</p>
+<%- include('partials/errors') %>
+<form class="form" method="POST" action="/updated">
+  <label>Food name <input name="name" required value="<%= values.name || '' %>"></label>
+  <label>Field to update
+    <select name="updatefield" required>
+      <option value="">Choose a field</option>
+      <% fields.forEach(function (f) { %>
+        <option value="<%= f.key %>"<% if (values.updatefield === f.key) { %> selected<% } %>><%= f.label %><% if (f.unit) { %> (<%= f.unit %>)<% } %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>New value <input name="updatevalue" required value="<%= values.updatevalue || '' %>"></label>
+  <button type="submit">Update</button>
+</form>
+<%- include('partials/foot') %>

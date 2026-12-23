@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+<h1>Log in</h1>
+<%- include('partials/errors') %>
+<p class="note">Just looking around? Log in with the demo account: username <code>demo-user</code>, password <code>try-calorie-buddy</code>.</p>
+<form class="form" method="POST" action="/loggedin">
+  <input type="hidden" name="next" value="<%= next %>">
+  <label>Username <input name="username" autocomplete="username" required value="<%= values.username || '' %>"></label>
+  <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+  <button type="submit">Log in</button>
+</form>
+<p>No account yet? <a href="/register">Register</a>.</p>
+<%- include('partials/foot') %>

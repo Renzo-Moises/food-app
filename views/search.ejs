@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+<h1>Search food</h1>
+<%- include('partials/errors') %>
+<form class="form form--inline" method="GET" action="/search-result" role="search">
+  <label>Food name <input type="search" name="keyword" required maxlength="60" placeholder="e.g. apple"></label>
+  <button type="submit">Search</button>
+</form>
+<%- include('partials/foot') %>

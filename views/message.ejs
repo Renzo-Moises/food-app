@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+<h1><%= title %></h1>
+<p><%= message %></p>
+<% if (details.length) { %><ul><% details.forEach(function (d) { %><li><%= d %></li><% }) %></ul><% } %>
+<% if (links.length) { %>
+  <p class="links"><% links.forEach(function (l) { %><a href="<%= l.href %>"><%= l.label %></a><% }) %></p>
+<% } %>
+<%- include('partials/foot') %>

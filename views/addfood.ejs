@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<h1>Add food</h1>
+<p>Enter the nutritional values for the typical amount, for example per 100 g.</p>
+<%- include('partials/errors') %>
+<form class="form" method="POST" action="/foodadded">
+  <% fields.forEach(function (f) { %>
+    <label><%= f.label %><% if (f.unit) { %> (<%= f.unit %>)<% } %>
+      <% if (f.type === 'number') { %>
+        <input type="number" name="<%= f.key %>" step="any" min="0" required value="<%= values[f.key] ?? '' %>">
+      <% } else { %>
+        <input name="<%= f.key %>" required maxlength="<%= f.max %>" value="<%= values[f.key] || '' %>"
+          <% if (f.key === 'typValue') { %>placeholder="e.g. g, ml, slice"<% } %>>
+      <% } %>
+    </label>
+  <% }) %>
+  <button type="submit">Add food</button>
+</form>
+<%- include('partials/foot') %>

@@ -1,0 +1,25 @@
+/* Placeholder styling until the front-end redesign. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; color: #1c2024; background: #f7f7f5; }
+a { color: #1d5fbf; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; padding: 0.75rem 1.5rem; background: #fff; border-bottom: 1px solid #ddd; }
+.nav__brand { font-weight: 700; text-decoration: none; color: inherit; }
+.nav__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
+.nav__links a { text-decoration: none; }
+.nav__links a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.nav__account { margin-left: auto; display: flex; gap: 1rem; align-items: center; }
+.page { max-width: 64rem; margin: 0 auto; padding: 1.5rem; }
+.form { display: grid; gap: 0.75rem; max-width: 26rem; }
+.form--inline { grid-template-columns: 1fr auto; align-items: end; }
+label { display: grid; gap: 0.25rem; font-weight: 600; }
+label small { font-weight: 400; color: #666; }
+input, select, button { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid #bbb; border-radius: 6px; }
+button { background: #1d5fbf; color: #fff; border-color: #1d5fbf; cursor: pointer; font-weight: 600; }
+button.danger { background: #b42318; border-color: #b42318; }
+.alert { background: #fdecea; border: 1px solid #f5c2bd; border-radius: 6px; padding: 0.5rem 1rem; }
+.note { background: #eef4fd; border-radius: 6px; padding: 0.5rem 1rem; }
+.links { display: flex; gap: 1rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e5e5e5; text-align: left; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
